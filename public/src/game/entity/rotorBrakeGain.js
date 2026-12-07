@@ -8,7 +8,7 @@ export default class RotorBrakeGain{
     }
 
     onInitUi(ui){
-        this.slider = ui.addSlider(-5,-3,1,5)
+        this.slider = ui.addSlider(-3,-3.5,1,4)
         this.slider.setOnGainChanged(this.onGainChanged.bind(this))
     }
 
@@ -36,6 +36,6 @@ export default class RotorBrakeGain{
     }
 
     render(renderer){
-        renderer.drawText("GENERATOR GAIN",0.2,-6,0,0,0.2,0.2,0)
+        renderer.drawText("GENERATOR GAIN",0.2,-4.5,-0.75,0,0.2,0.2,0)
     }
 }

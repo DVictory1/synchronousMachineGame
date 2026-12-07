@@ -2,8 +2,8 @@ export default class Bank{
     constructor(messenger){
         this.messenger = messenger
 
-        this.xCoord=-7
-        this.yCoord=5
+        this.xCoord=-2.5
+        this.yCoord=7.5
         this.balance = 10000
         
         this.baseCosts = -100
@@ -47,9 +47,9 @@ export default class Bank{
 
     render(renderer){
         renderer.setDrawText()
-        renderer.drawText("BANK",0.2,this.xCoord,this.yCoord,0,0.3,0.3,0)
-        renderer.drawText(this.revenueString,0.2,this.xCoord,this.yCoord-1,0,0.3,0.3,0,1,1,1,0.2,0.7,0.2)
-        renderer.drawText(this.costsString,0.2,this.xCoord,this.yCoord-2,0,0.3,0.3,0,1,1,1,0.8,0.2,0.2)
-        renderer.drawText(this.balanceString,0.2,this.xCoord,this.yCoord-3,0,0.3,0.3,0,1,1,1,0,0,0)
+        renderer.drawText("BANK",0.2,this.xCoord,this.yCoord,0,0.2,0.2,0)
+        renderer.drawText(this.revenueString,0.2,this.xCoord,this.yCoord-1,0,0.2,0.2,0,1,1,1,0.2,0.7,0.2)
+        renderer.drawText(this.costsString,0.2,this.xCoord,this.yCoord-1.4,0,0.2,0.2,0,1,1,1,0.8,0.2,0.2)
+        renderer.drawText(this.balanceString,0.2,this.xCoord,this.yCoord-1.8,0,0.2,0.2,0,1,1,1,0,0,0)
     }
 }

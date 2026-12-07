@@ -7,6 +7,7 @@ export default class Graph{
         this.width = width
         this.height = height
         this.numIntervals= 5
+        this.intervalHeightStep = height/this.numIntervals
         this.intervals=new Array(this.numIntervals).fill(0)
         this.steps=0
         this.bars = new StructOfArrays(scaleX,{supply:0,demand:0,filled:0})
@@ -61,7 +62,7 @@ export default class Graph{
         const steps = scaleY/this.numIntervals
         this.steps = steps
         for(let i = 0; i < this.intervals.length; i++){
-            this.intervals[i]=i*steps
+            this.intervals[i]=(i+1)*steps
         }
     }
 
@@ -80,9 +81,10 @@ export default class Graph{
         renderer.drawTexturedRec(this.xCoord+this.width/2,this.yCoord,0,this.width,0.05,0,0,6)
         renderer.drawTexturedRec(this.xCoord,this.yCoord+this.height/2,0,0.05,this.height,0,0,6)
         renderer.setDrawText()
+        
         for(let i = 0; i < this.intervals.length; i++){
             const text = Math.round(this.intervals[i])/1000+"KW"
-            renderer.drawText(text,0.2,this.xCoord+1*this.scaleXFactor,this.yCoord+(i*(this.height/this.numIntervals)),0,0.2,0.2,0)
+            renderer.drawText(text,0.2,this.xCoord+1*this.scaleXFactor,this.yCoord+((i+1)*(this.intervalHeightStep)),0,0.2,0.2,0)
         }
         
     }

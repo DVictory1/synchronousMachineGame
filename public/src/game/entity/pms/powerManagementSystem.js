@@ -2,8 +2,8 @@ import Graph from "./graph/graph.js";
 
 export default class PowerManagementSystem{
     constructor(messenger){
-        this.powerGraph = new Graph(9,5,60,100)
-        this.powerGraph.setPosition(0,1)
+        this.powerGraph = new Graph(10,5,60,100)
+        this.powerGraph.setPosition(-5,0)
 
         this.messenger = messenger
         this.timeAccumulator = 0

@@ -161,7 +161,11 @@ export default class Camera
 	normalisedToWorldY(coordinate){
 		return this.b + coordinate * this.height
 	}
-	
+
+	fit(width,height){
+		this.setWidth(Math.max(width,height*this.ar))
+	}
+
 	setCameraOrthoMatrix(l,r,b,t,n,f){
 		this.l = l
 		this.r = r

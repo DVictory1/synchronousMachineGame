@@ -1,6 +1,9 @@
 {
-  "type":"module",
+  "type": "module",
   "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/cli": "^9.1.0",
+    "@capacitor/core": "^9.1.0",
     "express": "^5.3.0"
   },
   "scripts": {

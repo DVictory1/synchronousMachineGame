@@ -18,10 +18,15 @@ export default class HandlerPointerInput{
         $canvas.on("pointerup",this.pointerUp.bind(this))
         $canvas.on("pointercancel",this.pointerCancel.bind(this))
         $canvas.on("lostpointercapture",this.pointerCancel.bind(this))
+        $canvas.on("contextmenu", function(event) {
+            event.preventDefault();
+        });
+        $canvas.css({"touch-action":"none"})
     }
 
     pointerDown(event){
         event = event.originalEvent || event
+        event.preventDefault()
         const handler = this.inputHandlers.get(event.pointerType)
         if(handler === undefined)
             return
@@ -30,6 +35,7 @@ export default class HandlerPointerInput{
 
     pointerMove(event){
         event = event.originalEvent || event
+        event.preventDefault()
         const handler = this.inputHandlers.get(event.pointerType)
         if(handler === undefined)
             return
@@ -38,6 +44,7 @@ export default class HandlerPointerInput{
 
     pointerUp(event){
         event = event.originalEvent || event
+        event.preventDefault()
         const handler = this.inputHandlers.get(event.pointerType)
         if(handler === undefined)
             return
@@ -46,6 +53,7 @@ export default class HandlerPointerInput{
 
     pointerCancel(event){
         event = event.originalEvent || event
+        event.preventDefault()
         const handler = this.inputHandlers.get(event.pointerType)
         if(handler === undefined)
             return

@@ -1,24 +1,30 @@
 import M4 from "../utils/m4math.js";
-import Camera from "./camera.js";
 import GraphicsPipelineManager from "./pipeline/graphicsPipelineManager.js";
 import TextRenderer from "./textRenderer.js";
 import TexturedRecRenderer from "./texturedRecRenderer.js";
 
 export default class Renderer{
     constructor(canvas,messenger){
+        canvas = canvas[0] || canvas
         this.messenger = messenger
+
+        canvas.width = canvas.clientWidth
+        canvas.height = canvas.clientHeight
         this.canvasWidth = canvas.width
         this.canvasHeight = canvas.height
         this.ar = this.canvasWidth/this.canvasHeight
         this.mapBufferSize = 0
+
         const gl = canvas.getContext("webgl2");
         if(gl === null)
             throw new Error("Webgl2 Context Unavailable")
 
         this.gl = gl
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-        gl.viewport(0,0,gl.canvas.width, gl.canvas.height);
-        gl.clearColor(0.8, 0.8, 0.8, 1)
+        gl.viewport(0,0,this.canvasWidth, this.canvasHeight);
+        console.log(this.canvasWidth)
+        console.log(gl.getParameter(gl.VIEWPORT))
+        gl.clearColor(0.7, 0.7, 0.7, 1)
         gl.enable(gl.DEPTH_TEST)
         gl.depthFunc(gl.LEQUAL)
         gl.enable(gl.BLEND)
@@ -31,21 +37,20 @@ export default class Renderer{
         this.texturedRecRenderer = new TexturedRecRenderer(gl,graphicsPipeline)
         this.digitRenderer = new TextRenderer(gl,graphicsPipeline,this.texturedRecRenderer)
 
-        this.camera = new Camera(-1,1,-1,1,-1,1)
-        this.camera.setAspectRatio(this.ar)
-        this.camera.setWidth(20)
-        this.cameraMatrix = this.camera.getCameraMatrix();
+        this.camera = undefined
+        this.cameraMatrix = undefined
 
         this.translationMatrix = M4.identity();
         this.scaleMatrix = M4.identity();
         this.rotationMatrix = M4.identity();
         this.viewMatrix = M4.identity();
 
-        this.messenger.receiveMessage("onCameraChange",this.onCameraChange.bind(this))
+        this.messenger.receiveMessage("cameraChanged",this.onCameraChanged.bind(this))
     }
 
-    onCameraChange(camera){
+    onCameraChanged(camera){
         this.camera = camera
+        this.cameraMatrix = camera.getCameraMatrix();
     }
 
     setTexturedRecActive(){

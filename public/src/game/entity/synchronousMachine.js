@@ -1,14 +1,14 @@
-import CollisionDetector from "../../core/collisionDetector.js"
 import M4 from "../../utils/m4math.js"
 import Rotor from "./rotor.js"
+import RotorTorqueGauge from "./rotorTorqueGauge.js"
 import Stators from "./stators.js"
 
 export default class SynchronousMachine{
     constructor(messenger,entityRegister,renderer,bank){
         
-        this.xCoord=3
+        this.xCoord=2
         this.yCoord=-3
-        this.statorRadius=1.5
+        this.statorRadius=2
         this.entityRegister = entityRegister
         this.renderer = renderer
         this.stators = new Stators(messenger)
@@ -25,10 +25,9 @@ export default class SynchronousMachine{
         this.addStator(this.xCoord+this.statorRadius*Math.cos(M4.degToRad(270)),this.yCoord+this.statorRadius*Math.sin(M4.degToRad(270)),0)
         this.addStator(this.xCoord+this.statorRadius*Math.cos(M4.degToRad(315)),this.yCoord+this.statorRadius*Math.sin(M4.degToRad(315)),45)
 
+        this.rotorGauge = new RotorTorqueGauge(4.5,7,this.rotor,this.entityRegister)
 
         messenger.receiveMessage("initUi",this.onInitUi.bind(this))
-
-        messenger.receiveMessage("inputEvent",this.onInputEvent.bind(this))
         
 
     }
@@ -53,7 +52,7 @@ export default class SynchronousMachine{
         this.rotor.clearAcceleration()
         for(let i = 0; i < stators.next; i++){
             const stator = stators.getRow(i)
-            if(stator.charge <= 0)
+            if(stator.voltage === 0)
                 continue
             this.rotor.applyForce(stator.voltage,stator.entity.rotZ)
             this.bank.charge(dt*stator.voltage*(1/stator.efficiency))
@@ -65,61 +64,6 @@ export default class SynchronousMachine{
 
     }
 
-    onInputEvent(inputEvent){
-        const renderer = this.renderer
-        const collisionDetector = this.collisionDetector
-        const stators = this.stators
-        const event = inputEvent.event
-        const pointerX = renderer.canvasXToWorldX(event.offsetX)
-        const pointerY = renderer.canvasYToWorldY(event.offsetY)
-             
-        for(let i = 0; i < stators.next; i++){
-        const stator = stators.getRow(i)
-        const statorEntity = stator.entity
-            switch(inputEvent.name){
-                case"canvasLeftDown":{
-                    if(!CollisionDetector.isPointInRectangle(
-                        pointerX,
-                        pointerY,
-                        statorEntity.xCoord,
-                        statorEntity.yCoord,
-                        statorEntity.width,
-                        statorEntity.height
-                    ))
-                        continue
-                    stators.activate(stator)
-                }
-                break
-                case"canvasLeftMove":{
-                    if(CollisionDetector.isPointInRectangle(
-                        pointerX,
-                        pointerY,
-                        statorEntity.xCoord,
-                        statorEntity.yCoord,
-                        statorEntity.width,
-                        statorEntity.height
-                    ))
-                        stators.activate(stator)
-                    else
-                        stators.deactivate(stator)
-                }
-                break
-                case"canvasLeftUp":{
-                    if(!CollisionDetector.isPointInRectangle(
-                        pointerX,
-                        pointerY,
-                        statorEntity.xCoord,
-                        statorEntity.yCoord,
-                        statorEntity.width,
-                        statorEntity.height
-                    ))
-                        continue
-                    stators.deactivate(stator)
-                }
-                break
-            }
-        }
-    }
 
     onKeyPressed(event){
         switch(event.key){

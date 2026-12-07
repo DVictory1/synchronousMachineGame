@@ -14,8 +14,13 @@ let lastTime = performance.now();
 let gameUpdateTime = performance.now()
 
 $(async ()=>{
-    const $body = $("body").css("text-align","center")
-    const $canvas = $("<canvas>").appendTo($body).attr({width:800,height:600}).css("border","1px solid black")
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./serviceWorker.js").then(reg => console.log("registered", reg))
+    .catch(err => console.error("registration failed", err));
+    }
+    $("html,body").css({width:"100%",height:"100%",margin:"0","text-align":"center"})
+    const $body = $("body")
+    const $canvas = $("<canvas>").appendTo($body).css({display:"block",width:"100%",height:"100%"}).css("border","1px solid black")
     await assetLoader.loadImage("tileSheet","/assets/images/tileSheet.png")
     await assetLoader.loadImage("charSheet","/assets/images/charSheet.png")
     const messenger = new Messenger()
@@ -25,7 +30,7 @@ $(async ()=>{
     const input = new Input(messenger,viewPort)
     input.bindPointerEvents($canvas)
     input.bindKeyBoardEvents($(window))
-    const game = new Game(renderer,input,messenger)
+    const game = new Game(renderer,input,messenger,viewPort)
 
     function gameLoop(timestamp) {
         let dt = (timestamp - lastTime) / 1000;

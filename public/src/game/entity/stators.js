@@ -43,6 +43,6 @@ export default class Stators extends StructOfArrays{
             b=1
             g=0.5
         }
-        renderer.drawTexturedRec(entity.xCoord,entity.yCoord,0,1,1,entity.rotZ,entity.textureX,entity.textureY,r,g,b,1,0,0,0,1)
+        renderer.drawTexturedRec(entity.xCoord,entity.yCoord,0,1.5,1.5,entity.rotZ,entity.textureX,entity.textureY,r,g,b,1,0,0,0,1)
     }
 }

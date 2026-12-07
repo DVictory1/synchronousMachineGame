@@ -15,6 +15,7 @@ export default class SceneGame extends Scene{
 
         this.state = ""
         this.messenger = messenger
+        this.viewPort = viewPort
         this.entityRegister = new EntityRegister(100)
         this.ui = new UI(this.messenger,this.entityRegister)
         this.collisionDetector = new CollisionDetector()
@@ -25,7 +26,7 @@ export default class SceneGame extends Scene{
         this.rotorBrakeGain = new RotorBrakeGain(this.entityRegister,this.messenger)
         
         this.forceAngle=0
-        this.forceMagnitude=1
+        this.forceMagnitude=1   
         this.acceleration = 0
         this.velocity = 0
     }
@@ -33,6 +34,7 @@ export default class SceneGame extends Scene{
     
 
     initialise(){
+        this.viewPort.camera.fit(12,18)
         this.messenger.postMessage("initUi",this.ui)
     }
 

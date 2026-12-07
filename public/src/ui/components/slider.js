@@ -11,14 +11,14 @@ export default class Slider{
         this.minY = this.yCoord-this.height/2
         this.range = this.maxY-this.minY
         this.gain = 0
-        this.knob = entityRegister.addEntity(this.xCoord,this.yCoord-this.height/2,0,1*width,0.1*height,0,6)
+        this.knob = entityRegister.addEntity(this.xCoord,this.yCoord-this.height/2,0,1*width,0.2*height,0,6)
         this.bar = entityRegister.addEntity(this.xCoord,this.yCoord,0,0.2*width,1*height,0,6)
         
 
     }
 
-    onCaptureMove(entity,dx,dy){
-        this.slideKnob(dy)
+    onCaptureMove(entity,xCoord,yCoord,dx,dy){
+        this.slideKnob(yCoord-this.knob.yCoord)
     }
 
     setOnGainChanged(callback){

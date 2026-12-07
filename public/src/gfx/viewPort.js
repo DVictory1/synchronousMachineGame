@@ -3,12 +3,16 @@ export default class ViewPort{
 
     constructor($canvas,messenger,cameraRegister){
         this.messenger = messenger
+        this.cameraRegister = cameraRegister
         this.width = $canvas.width()
         this.height = $canvas.height()
         this.ar = this.width/this.height
-        this.camera = cameraRegister.addCamera("main")
-        this.camera.setAspectRatio(this.ar)
-        this.camera.setWidth(20)    
+        const camera = cameraRegister.addCamera("main")
+        camera.setAspectRatio(this.ar)
+        camera.setWidth(20)
+        this.setCamera("main")
+       
+         
     }
 
     setCamera(name){
@@ -16,7 +20,7 @@ export default class ViewPort{
         if(this.camera === camera)
             return
         this.camera = camera
-        this.messenger.queueMessage("cameraChanged",camera)
+        this.messenger.postMessage("cameraChanged",camera)
     }
 
     getCamera(){

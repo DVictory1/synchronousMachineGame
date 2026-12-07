@@ -25,12 +25,12 @@ export default class TexturedRecRenderer{
         const rectVerticesBuffer = graphicsPipeline.createBuffer(  "rectVertices",
                                                             gl.ARRAY_BUFFER,
                                                             new Float32Array([
-                                                                -0.5,0.5,0,1,
-                                                                -0.5,-0.5,0,0,
-                                                                0.5,0.5,1,1,
-                                                                -0.5,-0.5,0,0,
-                                                                0.5,0.5,1,1,
-                                                                0.5,-0.5,1,0
+                                                                -0.5,0.5,0.03125,0.96878,
+                                                                -0.5,-0.5,0.03125,0.03125,
+                                                                0.5,0.5,0.96878,0.96878,
+                                                                -0.5,-0.5,0.03125,0.03125,
+                                                                0.5,0.5,0.96878,0.96878,
+                                                                0.5,-0.5,0.96878,0.03125
                                                             ]),
                                                             gl.STATIC_DRAW
                                                             )
